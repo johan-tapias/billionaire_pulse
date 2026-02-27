@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Billionaire Pulse — Dashboard</title>
+
+    <!-- Fuentes -->
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="css/globals.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="bp-body">
+    <div class="bp-app-shell">
+      <header class="bp-header">
+        <div class="bp-header-left">
+          <div class="bp-logo-orb" aria-hidden="true"></div>
+          <div>
+            <h1 class="bp-title">Billionaire Pulse</h1>
+            <p class="bp-subtitle">
+              Observa en tiempo real cómo late el pulso financiero de algunos de los hombres más ricos del mundo.
+            </p>
+          </div>
+        </div>
+        <div class="bp-header-right">
+          <p class="bp-session-hint">
+            Los contadores se basan en tu sesión actual del navegador.
+          </p>
+        </div>
+      </header>
+
+      <main class="bp-main">
+        <section class="bp-section">
+          <header class="bp-section-header">
+            <h2 class="bp-section-title">Dashboard de Fortunas</h2>
+            <p class="bp-section-description">
+              Elige un perfil para ver su fortuna total actualizada, lo ganado durante tu sesión y qué podrías comprar con ese monto.
+            </p>
+          </header>
+
+          <div id="billionaire-grid" class="bp-grid bp-grid--cards" aria-live="polite"></div>
+        </section>
+      </main>
+
+      <footer class="bp-footer">
+        <div class="bp-footer-main">
+          <div class="bp-footer-col bp-footer-col--brand">
+            <div class="bp-footer-logo-mark" aria-hidden="true"></div>
+            <div>
+              <p class="bp-footer-brand-title">Billionaire Pulse</p>
+              <p class="bp-footer-brand-subtitle">El pulso financiero de los ultra-ricos.</p>
+            </div>
+          </div>
+          <div class="bp-footer-col">
+            <p class="bp-footer-col-label">Contacto</p>
+            <p class="bp-footer-col-text">¿Tienes ideas o feedback sobre la experiencia?</p>
+            <p class="bp-footer-col-link">
+              <a href="mailto:contacto@billionairepulse.app">contacto@billionairepulse.app</a>
+            </p>
+          </div>
+          <div class="bp-footer-col">
+            <p class="bp-footer-col-label">Fuentes &amp; datos</p>
+            <p class="bp-footer-col-text">
+              Cifras aproximadas basadas en estimaciones públicas. No representan datos oficiales ni en tiempo real.
+            </p>
+          </div>
+          <div class="bp-footer-col bp-footer-col--subscribe">
+            <p class="bp-footer-col-label">Sigue las actualizaciones</p>
+            <p class="bp-footer-col-text">Recibe nuevas visualizaciones y cambios de ranking.</p>
+            <form class="bp-footer-subscribe" action="#" method="post">
+              <input
+                type="email"
+                class="bp-footer-input"
+                placeholder="Tu email"
+                aria-label="Introduce tu email para recibir novedades"
+              />
+              <button type="submit" class="bp-footer-button">Suscribirme</button>
+            </form>
+          </div>
+        </div>
+        <div class="bp-footer-sub">
+          <p class="bp-footer-sub-text">© 2026 Billionaire Pulse. Proyecto experimental de visualización financiera.</p>
+          <div class="bp-footer-sub-links">
+            <a href="#">Aviso legal</a>
+            <span aria-hidden="true">·</span>
+            <a href="#">Política de privacidad</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/core.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        if (window.BillionairePulse && typeof window.BillionairePulse.renderDashboard === "function") {
+          window.BillionairePulse.renderDashboard();
+        }
+      });
+    </script>
+  </body>
+</html>
+
